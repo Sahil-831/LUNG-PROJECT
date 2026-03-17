@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Lung Disease AI Comparison</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>Lung Disease AI Comparison</h1>
+
+<!-- Upload Box -->
+<div id="upload-box" class="upload-box">
+    <input type="file" id="file-input" accept="image/*" hidden>
+    <p>Drag & Drop Chest X-Ray Image<br>or Click to Upload</p>
+</div>
+
+<img id="preview-img" class="preview-img" style="display:none;" />
+
+<div class="models-container">
+
+    <!-- Sequential -->
+    <div class="model-card" id="card-a">
+        <h2>Sequential Model</h2>
+
+        <div class="confidence-value" id="confidence-a">0%</div>
+        <div id="prediction-a"></div>
+
+        <div class="chart-container">
+            <canvas id="chart-a"></canvas>
+        </div>
+    </div>
+
+    <!-- Functional -->
+    <div class="model-card" id="card-b">
+        <h2>Functional Model</h2>
+
+        <div class="confidence-value" id="confidence-b">0%</div>
+        <div id="prediction-b"></div>
+
+        <div class="chart-container">
+            <canvas id="chart-b"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<!-- Winner Section -->
+<div id="winner-box" class="winner-box" style="display:none;">
+    <h2> Winning Model</h2>
+    <p id="winner-name"></p>
+    <p>Confidence Advantage: <span id="confidence-diff"></span></p>
+</div>
+
+<!-- Accuracy Section -->
+<div class="accuracy-section">
+    <h3>Model Accuracy Comparison</h3>
+    <p>Sequential Model Test Accuracy: <b>94.53%</b></p>
+    <p>Functional Model Test Accuracy: <b>92.65%</b></p>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

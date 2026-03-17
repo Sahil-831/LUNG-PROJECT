@@ -1,0 +1,234 @@
+/* ============================= */
+/* GLOBAL BACKGROUND */
+/* ============================= */
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #0b2447);
+    color: white;
+    overflow-x: hidden;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+/* ============================= */
+/* UPLOAD BOX */
+/* ============================= */
+
+.upload-box {
+    margin: 30px auto;
+    width: 80%;
+    padding: 40px;
+    border: 2px dashed rgba(255,255,255,0.3);
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(8px);
+}
+
+.upload-box:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: #4f9cff;
+}
+
+/* ============================= */
+/* MODEL CARDS CONTAINER */
+/* ============================= */
+
+.models-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 50px auto;
+    width: 90%;
+    flex-wrap: wrap;
+}
+
+/* ============================= */
+/* GLASS MODEL CARD */
+/* ============================= */
+
+.model-card {
+    width: 500px;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+/* Subtle gradient overlay */
+.model-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.05),
+        rgba(255,255,255,0.02)
+    );
+    pointer-events: none;
+}
+
+/* Winner zoom effect */
+.model-card.winner {
+    transform: scale(1.06);
+    box-shadow: 0 0 30px rgba(255,255,255,0.25);
+}
+
+/* ============================= */
+/* MODEL TITLES */
+/* ============================= */
+
+.model-card h2 {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* ============================= */
+/* CONFIDENCE NUMBER */
+/* ============================= */
+
+.confidence-value {
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    margin: 15px 0;
+}
+
+/* ============================= */
+/* GAUGE CONTAINER */
+/* ============================= */
+
+.gauge-container {
+    width: 100%;
+    height: 140px;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+/* ============================= */
+/* CHART CONTAINER */
+/* ============================= */
+
+.chart-container {
+    width: 100%;
+    height: 260px;
+}
+
+/* ============================= */
+/* WINNER BOX */
+/* ============================= */
+
+.winner-box {
+    width: 60%;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    text-align: center;
+    transition: 0.4s ease;
+    animation: winnerZoom 0.6s ease;
+}
+
+@keyframes winnerZoom {
+    0% {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.winner-box h2 {
+    margin-bottom: 10px;
+}
+
+.winner-box span {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* ============================= */
+/* ACCURACY SECTION */
+/* ============================= */
+
+.accuracy-section {
+    margin-top: 50px;
+    padding: 30px;
+    background: rgba(255,255,255,0.05);
+    text-align: center;
+}
+
+.accuracy-section h3 {
+    margin-bottom: 15px;
+}
+
+/* ============================= */
+/* SMOOTH TRANSITIONS */
+/* ============================= */
+
+canvas {
+    transition: 0.4s ease;
+}
+
+/* ============================= */
+/* IMAGE PREVIEW */
+/* ============================= */
+
+.preview-img {
+    display: block;
+    margin: 25px auto;
+    max-width: 280px;
+    max-height: 320px;
+    border-radius: 14px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.15);
+    transition: 0.4s ease;
+    animation: fadeInPreview 0.6s ease;
+}
+
+@keyframes fadeInPreview {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 1100px) {
+    .models-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .model-card {
+        width: 90%;
+    }
+
+    .winner-box {
+        width: 90%;
+    }
+}
